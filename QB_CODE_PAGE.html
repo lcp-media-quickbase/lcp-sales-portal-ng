@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LCP Sales Portal (Angular)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; background: #0c0e14; }
+        .loader {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            background: #0c0e14; color: #e4e5eb;
+            font-family: 'Inter', sans-serif;
+        }
+        .spinner {
+            width: 40px; height: 40px;
+            border: 3px solid #262a38;
+            border-top-color: #68B6E5;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 16px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div class="loader" id="loader">
+        <div class="spinner"></div>
+        <p>Loading LCP Sales Portal...</p>
+    </div>
+    <app-root></app-root>
+
+    <script>
+        const VERSION = '1.0.0';
+        const CDN_BASE = `https://cdn.jsdelivr.net/gh/lcp-media-quickbase/lcp-sales-portal-ng@${VERSION}/dist/lcp-sales-portal-ng/browser`;
+        
+        // Load CSS
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = `${CDN_BASE}/styles.css`;
+        document.head.appendChild(link);
+        
+        // Load JS
+        const script = document.createElement('script');
+        script.src = `${CDN_BASE}/main.js`;
+        script.onload = () => {
+            document.getElementById('loader').style.display = 'none';
+        };
+        document.body.appendChild(script);
+    </script>
+</body>
+</html>
